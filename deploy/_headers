@@ -1,0 +1,18 @@
+# Cloudflare Pages caching rules for Civil Zones
+# https://developers.cloudflare.com/pages/configuration/serving-pages/#_headers
+
+# Vite emits content-hashed filenames under /assets/ — safe to cache forever.
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Building preview images & videos under /Media/ are not content-hashed,
+# so cache for one week; a re-deploy with changed files propagates quickly.
+/Media/*
+  Cache-Control: public, max-age=604800
+
+# HTML entry points must always revalidate so deploys take effect immediately.
+/game.html
+  Cache-Control: public, max-age=0, must-revalidate
+
+/index.html
+  Cache-Control: public, max-age=0, must-revalidate

@@ -3,6 +3,10 @@ import { resolve } from 'path';
 
 export default defineConfig({
   root: '.',
+
+  // Runtime static assets (Media/, Cloudflare Pages _headers) are NOT served
+  // from here — they are copied into dist/ by scripts/copy-media.mjs after build.
+  publicDir: false,
   
   // Development server settings
   server: {
@@ -19,7 +23,11 @@ export default defineConfig({
     target: 'es2022',
     rollupOptions: {
       input: {
-        main: resolve(__dirname, 'game.html')
+        // Two identical entry points: game.html keeps the author's original URL,
+        // index.html makes the site root (/) work on static hosts like
+        // Cloudflare Pages. Both share the same JS/CSS chunks.
+        main: resolve(__dirname, 'game.html'),
+        index: resolve(__dirname, 'index.html')
       },
       output: {
         // Split vendor chunks for better caching

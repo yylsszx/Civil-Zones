@@ -1,0 +1,7 @@
+# Cloudflare Pages configuration (direct-upload deployment).
+# Requires Wrangler 3.45+ (current 4.x recommended).
+#   Deploy: CLOUDFLARE_API_TOKEN=<token> npx wrangler pages deploy
+#   Project: civil-zones
+name = "civil-zones"
+compatibility_date = "2026-12-15"
+pages_build_output_dir = "dist"

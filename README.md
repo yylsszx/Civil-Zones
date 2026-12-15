@@ -254,6 +254,10 @@ npm run dev
 
 Open `http://localhost:3000`. That's it.
 
+**Play it on the web:** the game is deployed to Cloudflare Pages — see
+[DEPLOY.md](DEPLOY.md) for the one-command deploy and the live URL.
+
+
 **Controls:**
 | Input | Action |
 |-------|--------|

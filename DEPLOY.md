@@ -38,8 +38,10 @@ CLOUDFLARE_API_TOKEN=<token> npx wrangler pages deploy --project-name civil-zone
 `wrangler.toml` already pins `pages_build_output_dir = "dist"` and the project
 name, so `npx wrangler pages deploy` alone works from the repo root.
 
-The first deploy creates the project and prints the live URL, e.g.
-`https://civil-zones.pages.dev` (production for branch `main`).
+The first deploy creates the project and prints the live URL. The production
+deployment for branch `main` is live at:
+
+**https://civil-zones.pages.dev** (also https://civil-zones.pages.dev/game)
 
 ## Syncing GitHub ↔ Cloudflare
 
